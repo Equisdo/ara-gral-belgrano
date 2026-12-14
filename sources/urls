@@ -1,0 +1,17 @@
+0.json https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/multibeam_dynamic/MapServer/0/query?geometry=-62,-55.8,-60.8,-55.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json
+1.json https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/trackline_combined_dynamic/MapServer/1/query?geometry=-62,-55.8,-60.8,-55.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json
+7.json https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/trackline_combined_dynamic/MapServer/7/query?geometry=-62,-55.8,-60.8,-55.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json
+tracks.json https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/multibeam_dynamic/MapServer/0/query?geometry=-62,-55.8,-60.8,-55.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&geometryPrecision=5&f=json
+tid.txt https://dap.ceda.ac.uk/thredds/dodsC/bodc/gebco/global/gebco_2026/type_identifier_grid/netcdf/gebco_2026_tid.nc.ascii?tid%5B8160:1:8399%5D%5B28320:1:28607%5D
+elevation.txt https://dap.ceda.ac.uk/thredds/dodsC/bodc/gebco/global/gebco_2026/ice_surface_elevation/netcdf/GEBCO_2026.nc.ascii?elevation%5B8160:1:8399%5D%5B28320:1:28607%5D
+topo.tif https://www.gmrt.org/services/GridServer?minlongitude=-62&maxlongitude=-60.8&minlatitude=-56&maxlatitude=-55&format=geotiff&resolution=max&layer=topo
+topo-mask.tif https://www.gmrt.org/services/GridServer?minlongitude=-62&maxlongitude=-60.8&minlatitude=-56&maxlatitude=-55&format=geotiff&resolution=max&layer=topo-mask
+attribution.xml https://www.gmrt.org/services/GridServer/attribution?minlongitude=-62&maxlongitude=-60.8&minlatitude=-56&maxlatitude=-55&format=json&option=cruises
+tid.das https://dap.ceda.ac.uk/thredds/dodsC/bodc/gebco/global/gebco_2026/type_identifier_grid/netcdf/gebco_2026_tid.nc.das
+gmt.txt https://oceania.generic-mapping-tools.org/gmt_data_server.txt
+gebco.jp2 https://oceania.generic-mapping-tools.org/server/earth/earth_gebco/earth_gebco_15s_p/S60W070.earth_gebco_15s_p.jp2
+relief.jp2 https://oceania.generic-mapping-tools.org/server/earth/earth_relief/earth_relief_15s_p/S60W070.earth_relief_15s_p.jp2
+faa.jp2 https://oceania.generic-mapping-tools.org/server/earth/earth_faa/earth_faa_01m_p/S60W090.earth_faa_01m_p.jp2
+an.gz https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t05an01.csv.gz
+dd.gz https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/7584/1.00/woa23_7584_t05dd01.csv.gz
+lines.json https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/trackline_combined_dynamic/MapServer/1/query?geometry=-62,-55.8,-60.8,-55.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&geometryPrecision=5&f=json

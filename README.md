@@ -1,0 +1,48 @@
+# Operación Belgrano · código y método
+
+Estudio documental sobre la incertidumbre de las posiciones publicadas del crucero ARA *General Belgrano*,
+hundido el 2 de mayo de 1982. Este repositorio contiene el código, las pruebas y las referencias.
+
+**No localiza el naufragio.** El casco no está identificado en ninguna de las fuentes consultadas. El sitio es un
+lugar de memoria donde murieron 323 personas. Aquí no hay cartas de navegación, objetivos de búsqueda ni inferencias
+sobre el fondo. Cualquier trabajo de campo corresponde a las autoridades argentinas competentes.
+
+## Qué hace
+
+| Módulo | Contenido |
+|---|---|
+| `src/analysis.py` | Distancias entre posiciones publicadas, tipos de dato de GEBCO y simulación de sensibilidad con parámetros hipotéticos |
+| `src/rop.py` | Coherencia interna del parte público del HMS *Conqueror* |
+| `src/coverage.py` | Campañas y tipos de dato cercanos a cada posición; no contiene sondeos |
+| `src/polarstern.py` | Lectura del sondeo crudo del Polarstern del 17/3/1995 y alcance de su franja |
+| `src/figures.py` | Figuras y controles |
+
+## Cómo reproducirlo
+
+Python 3.12, NumPy 2.5.1 y Pillow 10.2.0 con JPEG2000 (versiones probadas, no mínimas), `curl` y `sha256sum`.
+
+```sh
+./fetch.sh
+python3 -B -m unittest discover -s tests
+python3 -B -m src.analysis
+python3 -B -m src.figures
+```
+
+`fetch.sh` descarga unos 75 MB desde los proveedores originales. Los catálogos son dinámicos: si un hash no coincide,
+el proveedor cambió el archivo y los resultados pueden variar.
+
+## Posiciones de referencia
+
+Todas proceden de publicaciones oficiales o citadas, y ninguna está verificada sobre el fondo.
+
+- **A**: compilación de la [Armada Argentina](https://www.argentina.gob.ar/sites/default/files/ar-ara-coac-7b5.pdf), [registro de mensajes COOP 37](https://www.argentina.gob.ar/sites/default/files/ar_iaadehn_coophmlv_37.pdf) (p. 101) y registro 56749 del UKHO.
+- **B**: [respuesta parlamentaria británica del 6/12/1982](https://hansard.parliament.uk/commons/1982-12-06/debates/f7ad2e84-b93f-4931-b084-f801dde18b70/GeneralBelgrano).
+- **C**: cita de Gavshon y Rice (1984) recogida en el registro del UKHO. El libro no se consultó.
+- **Parte del Conqueror**: copias públicas de la Fundación Margaret Thatcher, [folio 66](https://archive.margaretthatcher.org/doc18/820502%20HMS%20Conqueror%20ROP%20f66.pdf) y [parte completo](https://archive.margaretthatcher.org/doc18/820406-820616%20HMS%20Conqueror%20ROP.pdf).
+
+## Datos de terceros
+
+Los datos conservan las condiciones de sus autores y no se redistribuyen, salvo los extractos pequeños de
+`phase2/verification/`, con origen, hash y licencia en su [README](phase2/verification/README.md): NOAA/NCEI, Alfred
+Wegener Institute ([PANGAEA 763235](https://doi.org/10.1594/PANGAEA.763235), CC BY 3.0) e
+[IBCSO](https://ibcso.org/) (CC BY). `fetch.sh` usa además GEBCO, GMRT, el servidor de datos de GMT y World Ocean Atlas.

@@ -1,0 +1,18 @@
+rid,dataset,organisation,year,type
+10026,19920028,NCEI,1990,Singlebeam
+10082,antiv4,NCEI,1986,Singlebeam
+10110,D172_878,NCEI,1987,Singlebeam
+10161,FDRK02MV,NCEI,1975,Singlebeam
+10303,SHACK_73,NCEI,1973,Singlebeam
+10304,SHACK_75,NCEI,1975,Singlebeam
+10535,LMG0502,MGDS,2005,Singlebeam
+10545,LMG0404,MGDS,2004,Singlebeam
+10753,rc1606,MGDS,1973,Singlebeam
+10783,v3103,MGDS,1974,Singlebeam
+10817,ANT12_3_truedepth,AWI,1995,Multibeam
+10837,ant22_4,AWI,2005,Multibeam
+10871,JR141,BAS,2006,Multibeam
+11123,NBP1103,NCEI,2011,Multibeam
+11434,not in v2 table,,,
+11442,not in v2 table,,,
+11443,not in v2 table,,,

@@ -1,6 +1,4 @@
 __pycache__/
 *.pyc
 data/
-phase2/recovered/
-maps/*.png
-simulations/*.csv
+phase2/recovered/awi/

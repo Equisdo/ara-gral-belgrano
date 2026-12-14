@@ -1,0 +1,51 @@
+cell m2; box gain 121815.53826241828 0.027484178519062562
+contrast, threshold, fraction passing, injected 5 6.5 0.00972556854909796 0.010136921901627785
+contrast, threshold, fraction passing, injected 10 6.5 0.00972556854909796 0.010577657636481165
+contrast, threshold, fraction passing, injected 20 6.5 0.00972556854909796 0.010886172650878533
+seed, r95 km 1 14.943440745382997
+seed, r95 km 2 15.014444807726386
+seed, r95 km 3 14.981191644726
+seed, r95 km 4 14.93734732672483
+ROP 1813Z position to firing: min, longest run km 43.75 19.0
+ROP A km, bearing, mean kn needed; same over 34 min 11.7 261.7 8.7 11.1
+ROP B km, bearing, mean kn needed; same over 34 min 8.4 210.2 6.2 8.0
+ROP C km, bearing, mean kn needed; same over 34 min 23.7 237.2 17.6 22.6
+ROP text, target at firing by dead reckoning: 55 20.7 S 61 31.8 W; km to A, B, C 6.2 13.8 19.4
+ROP text, 2004Z datum 272 deg 26 kyd from typed 2000Z position: 55 42.1 S 61 21.1 W; km to A, B, C 35.5 28.3 30.0
+ROP 2 May chart, drawn bar, plotted datum: 55 22.9 S 61 32.3 W; km to A, B, C 2.1 10.8 15.5
+ROP 2 May chart, 0800Z position, plotted datum: 55 26.6 S 61 23.0 W; km to A, B, C 10.7 2.2 18.9
+ROP 3 May chart, drawn bar, plotted datum: 55 27.5 S 61 23.2 W; km to A, B, C 11.3 2.1 18.2
+ROP 2 May chart, faint note by an unknown hand, probable reading: 55 25.5 S 61 35.0 W; km to A, B, C 4.2 10.9 9.9
+ROP signal COR 186, cruiser adrift at 030500Z: 55 18.0 S 61 47.0 W; km to A, B, C 19.3 28.5 23.4
+ROP 3 May 2000Z, cruiser bears 142, 58 NM from typed position: 55 22.4 S 61 47.2 W; km to A, B, C 16.3 24.9 16.0
+ROP 4 May 1113Z, typed position about 40 miles SSE of the datum: 55 15.1 S 61 21.8 W; km to A, B, C 19.6 22.3 33.6
+ROP 4 May 1234Z, own position 40 NM 140 from the attack: 55 18.1 S 61 22.2 W; km to A, B, C 15.1 16.8 29.0
+ROP 2000Z typed against plotted km 17.44 29.6
+ROP same 2004Z datum from plotted position: 55 27.9 S 61 34.0 W; km to A, B, C 7.6 9.6 7.3
+ROP 2000Z typed against plotted km 19.41 21.2
+ROP same 2004Z datum from plotted position: 55 31.1 S 61 26.8 W; km to A, B, C 14.3 7.9 14.0
+ROP 1813Z position to that target at firing: km, bearing 12.2 291.7
+ROP text, target at firing from the 1839Z solution: 55 25.0 S 61 30.9 W; km to A, B, C 2.2 7.2 13.3
+ROP text, target at firing from the 1856Z solution: 55 24.1 S 61 25.2 W; km to A, B, C 7.2 5.3 19.0
+ROP 3 May chart against typed 2000Z position, km 1900Z 11.9 2100Z 25.1 midway 17.8
+Coverage A GEBCO types touching it; km to multibeam cell, Polarstern 1995 track [41, 10, 10, 10] 6.79 18.85
+Coverage A multibeam cells within 5 nm; share along that track 160 0.0
+Coverage A IBCSO sources within 8 km [(0.29, 'not in v2 table', '11434'), (0.34, 'FDRK02MV', '10161'), (0.8, 'not in v2 table', '11442'), (1.65, 'SHACK_75', '10304'), (1.77, '19920028', '10026'), (1.86, 'v3103', '10783'), (4.63, 'rc1606', '10753'), (6.49, 'LMG0502', '10535'), (6.93, 'ant22_4', '10837')]
+Coverage B GEBCO types touching it; km to multibeam cell, Polarstern 1995 track [41, 41, 41, 41] 7.33 18.95
+Coverage B multibeam cells within 5 nm; share along that track 113 0.0
+Coverage B IBCSO sources within 8 km [(0.59, 'not in v2 table', '11442'), (3.46, 'D172_878', '10110'), (4.14, 'FDRK02MV', '10161'), (4.32, 'SHACK_75', '10304'), (4.68, 'v3103', '10783'), (6.1, '19920028', '10026'), (7.05, 'LMG0502', '10535'), (7.26, 'ant22_4', '10837')]
+Coverage C GEBCO types touching it; km to multibeam cell, Polarstern 1995 track [41, 41, 41, 41] 0.71 4.93
+Coverage C multibeam cells within 5 nm; share along that track 1053 0.975
+Coverage C IBCSO sources within 8 km [(0.8, 'ANT12_3_truedepth', '10817'), (1.92, 'LMG0404', '10545'), (4.48, 'NBP1103', '11123'), (7.94, '19920028', '10026')]
+Coverage IBCSO source 11442: km to A, B; cells within 3 km of axis B to A, first and last km 0.8 0.59 159 -0.2 158.26
+Coverage NCEI line RA188-16: vertices within 10 km by path, A, B, C [3, 6] [17, 23] []
+Coverage IBCSO cells named ra188-16: n; km to A, B, C; km to that line, min and p50 1090 192.1 199.2 183.4 0.7 89.5
+Coverage IBCSO cells to simplified NCEI line, km p50, max 19920028 0.33 1.2
+Coverage IBCSO cells to simplified NCEI line, km p50, max D172_878 1.54 3.72
+Coverage IBCSO cells to simplified NCEI line, km p50, max FDRK02MV 3.22 3.66
+Coverage IBCSO cells to simplified NCEI line, km p50, max SHACK_73 0.79 1.43
+Coverage IBCSO cells to simplified NCEI line, km p50, max SHACK_75 2.14 2.6
+Polarstern 1995 raw file: pings, first and last 5405 19950317000001 19950317220859
+Polarstern 1995 raw file A km to nearest ping, least gap to a beam 18.84 14.66
+Polarstern 1995 raw file B km to nearest ping, least gap to a beam 18.96 14.72
+Polarstern 1995 raw file C km to nearest ping, least gap to a beam 4.92 0.74

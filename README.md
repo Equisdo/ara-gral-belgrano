@@ -1,11 +1,14 @@
-# Operación Belgrano · código y método
+# Operación Belgrano
 
 Estudio documental sobre la incertidumbre de las posiciones publicadas del crucero ARA *General Belgrano*,
-hundido el 2 de mayo de 1982. Este repositorio contiene el código, las pruebas y las referencias.
+hundido el 2 de mayo de 1982. Este repositorio contiene el informe, el código, las pruebas y las referencias.
+
+**[Leer el informe](reports/informe.md)** · [Fuentes](sources/archivo.md) · [Mapas](maps/) · [Resultados numéricos](reports/audit.txt)
 
 **No localiza el naufragio.** El casco no está identificado en ninguna de las fuentes consultadas. El sitio es un
-lugar de memoria donde murieron 323 personas. Aquí no hay cartas de navegación, objetivos de búsqueda ni inferencias
-sobre el fondo. Cualquier trabajo de campo corresponde a las autoridades argentinas competentes.
+lugar de memoria donde murieron 323 personas. Los mapas muestran
+posiciones ya publicadas y un ensayo con parámetros hipotéticos: no son cartas de navegación ni objetivos de
+búsqueda. Cualquier trabajo de campo corresponde a las autoridades argentinas competentes.
 
 ## Qué hace
 
@@ -24,8 +27,8 @@ Python 3.12, NumPy 2.5.1 y Pillow 10.2.0 con JPEG2000 (versiones probadas, no m�
 ```sh
 ./fetch.sh
 python3 -B -m unittest discover -s tests
-python3 -B -m src.analysis
-python3 -B -m src.figures
+python3 -B -m src.analysis >reports/audit.txt
+python3 -B -m src.figures >reports/diagnostics.txt
 ```
 
 `fetch.sh` descarga unos 75 MB desde los proveedores originales. Los catálogos son dinámicos: si un hash no coincide,
@@ -42,7 +45,12 @@ Todas proceden de publicaciones oficiales o citadas, y ninguna está verificada 
 
 ## Datos de terceros
 
-Los datos conservan las condiciones de sus autores y no se redistribuyen, salvo los extractos pequeños de
-`phase2/verification/`, con origen, hash y licencia en su [README](phase2/verification/README.md): NOAA/NCEI, Alfred
-Wegener Institute ([PANGAEA 763235](https://doi.org/10.1594/PANGAEA.763235), CC BY 3.0) e
+Los datos conservan las condiciones de sus autores y no se redistribuyen, salvo extractos pequeños:
+
+- `phase2/recovered/ukho/`: contiene información del sector público del UK Hydrographic Office, bajo
+  [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+- `phase2/recovered/coac_coop/`: transcripción parcial de un documento público de la Armada Argentina.
+- `phase2/verification/`: origen, hash y licencia en su [README](phase2/verification/README.md).
+
+Esos últimos y los mapas usan datos de NOAA/NCEI, GEBCO 2026, GMRT, Alfred Wegener Institute ([PANGAEA 763235](https://doi.org/10.1594/PANGAEA.763235), CC BY 3.0) e
 [IBCSO](https://ibcso.org/) (CC BY). `fetch.sh` usa además GEBCO, GMRT, el servidor de datos de GMT y World Ocean Atlas.

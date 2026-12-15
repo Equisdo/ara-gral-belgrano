@@ -97,25 +97,35 @@ Prueba de inyección: para cada celda interior se compara su altura menos la med
 
 ### 5. Región de trabajo y simulación
 
-**Región documental preferida:** unión de dos discos de 5 MN sobre A y B, unos 433 km² descontando el solapamiento. El radio se toma de la búsqueda argentina inicial sobre A y se extiende simétricamente a B como convención auditable. No es una cota física, ni encierra necesariamente el pecio, ni tiene cobertura estadística conocida. Priorizar A para contrastar documentos es distinto de asignarle un porcentaje. Con C y el mismo radio, la unión documental pasa a unos 661 km². Es una ampliación del intervalo, no un reparto de probabilidad: C no entra en los 15 escenarios.
+**Región documental preferida:** unión de dos discos de 5 MN sobre A y B, unos 433 km² descontando el solapamiento. El radio se toma de la búsqueda argentina inicial sobre A y se extiende simétricamente a B como convención auditable. No es una cota física, ni encierra necesariamente el pecio, ni tiene cobertura estadística conocida. Priorizar A para contrastar documentos es distinto de asignarle un porcentaje. Con C y el mismo radio, la unión documental pasa a unos 661 km². Es una ampliación del intervalo, no un reparto de probabilidad: C no entra en la simulación.
 
 ![Escenario de referencia](../maps/scenario.png)
 
-El modelo generativo es X = H + Q + E + U + D. H elige A o B (pesos de A 0, ½ y 1). Q representa redondeo uniforme independiente de ±0,5′ por eje. E es normal isotrópica con desviación por eje σ. U es uniforme en disco de radio 1,852 v × 65/60 km; D en disco de radio 4,2 q km, con q razón horizontal/vertical efectiva. Se usa raíz cuadrada de uniforme para el radio. D agrupa advección e inclinación del descenso; no incluye rodadura posterior. No hay observaciones para separar velocidad de caída, corriente verticalmente integrada y planeo. En física, el desplazamiento advectivo sería la integral de corriente dividida por rapidez vertical a lo largo de la profundidad. Sin esas funciones hay infinitas trayectorias equivalentes.
+El modelo es X = H + Q + E + U + D. Cada término se muestrea por separado:
 
-Los 65 minutos y 4200 m son referencias documentales, no valores exactos. La deriva SAR de 1,6 nudos es una escala de comparación; 3,2 la duplica y 10 prolonga artificialmente la velocidad previa. σ y q son parámetros de estrés, no mediciones. Se supone que H aproxima el ataque incluso cuando A pudiera describir un momento posterior; añadir toda la deriva puede duplicarla. Los términos son independientes por construcción, no por demostración. Sesgos compartidos, corrientes orientadas, pérdida de secciones y deslizamiento podrían desplazar todo el conjunto. No se modela una tercera rama S como fijación simultánea.
+|Término|Qué representa|Valores|Respaldo|
+|---|---|---|---|
+|H|Posición documental de partida|A o B, con el peso indicado|Documentos; los pesos son supuestos|
+|Q|Redondeo a minutos enteros|±0,5′ por eje, uniforme|Forma en que se publicaron A y B|
+|E|Error de navegación|Normal, desviación σ por eje|Supuesto; nadie lo midió|
+|U|Deriva en superficie|0 a 65 min, 0,5 a 1,6 nudos, hacia 99° a 140°|Cronología 16:00–17:05; deriva de la búsqueda (99°, 1,6 nudos), mancha (112° a 118°, 0,49 a 0,80) y folio 159 (140°, 1 nudo). Ninguna se midió sobre el casco|
+|D|Caída hasta 4200 m|Corriente modelada a 3 a 15 m/s, más planeo de hasta 0,42 km en cualquier dirección|[Perfil SODA 3.15.2](../phase2/recovered/oceano/corriente_soda3_mayo1982.csv), media de mayo de 1982; velocidad y planeo supuestos|
 
-200.000 muestras por escenario, semilla 19820502 compartida para comparar alternativas, 15 escenarios. Radios desde el punto medio documental, no desde una detección. [Tabla completa](../simulations/sensitivity.csv) · [Masas sin redondeo gráfico](../simulations/mass.csv), filas norte a sur y columnas oeste a este, ±35 km.
+Los minutos de deriva parten de cero porque no se sabe si A y B describen el ataque o un momento posterior. La corriente es la media mensual de un reanálisis, no una observación del 2 de mayo, y por sí sola desplaza el casco entre 0,1 y 0,5 km hacia 98°. Los términos son independientes por construcción, no por demostración. No se modelan la arrancada del buque tras el impacto, la pérdida de secciones, el deslizamiento por el fondo ni una tercera rama S.
 
-|σ km / v kn / q, pesos iguales|R50 km|R90 km|R95 km|Fuera de la unión|
+Son cinco casos de 200.000 muestras, con la misma semilla (19820502). Las áreas reúnen las celdas de 2,5 km con más muestras hasta sumar el 50, 80 o 95 %. Sirven para ordenar dónde buscar primero si se aceptan los supuestos; no son probabilidades de que el casco esté ahí. [Tabla completa](../simulations/sensitivity.csv) · [Frecuencias del mapa](../simulations/mass.csv), filas norte a sur y columnas oeste a este, ±30 km.
+
+|Peso de A / σ km|50 %, km²|80 %, km²|95 %, km²|Fuera de la unión|
 |---|---:|---:|---:|---:|
-|0 / 0 / 0, solo redondeo|4,6|5,2|5,3|0 %|
-|2 / 1,6 / 0,1|5,4|8,5|9,4|0,07 %|
-|5 / 1,6 / 0,1|7,4|13,2|15,0|15,5 %|
-|10 / 3,2 / 1|13,2|24,0|27,4|58,5 %|
-|5 / 10 / 1|15,1|24,5|27,0|68,2 %|
+|½ / 2|44|106|169|0,02 %|
+|½ / 5, el del mapa|163|356|638|14,0 %|
+|½ / 10|494|1131|2094|54,7 %|
+|1 / 5, solo A|119|269|494|11,5 %|
+|0 / 5, solo B|119|269|494|16,4 %|
 
-Cambiar solo el peso de A de 0 a 1 en el escenario central mueve la masa occidental de 24,2 % a 75,8 %. Cuatro semillas adicionales dan R95 entre 14,94 y 15,01 km: el error numérico es pequeño frente al cambio de modelo. Ni 15 ni 27,4 km constituyen un límite científico del sitio. La simetría explica la aparente estabilidad radial al cambiar de fuente.
+**Qué manda en el resultado.** La deriva y la caída corren toda la zona 1,2 km hacia 117°, pero casi no cambian su tamaño: sin cualquiera de las dos, las tres áreas del caso del mapa quedan iguales a la resolución de la grilla (6,25 km²). Elegir A o B la mueve 9,2 km, y pasar σ de 2 a 10 km multiplica por doce el área del 95 %. La zona se alarga hacia 128° por la separación entre A y B, no por la deriva. Cuatro semillas adicionales dan entre 631 y 638 km² para el 95 %. Por eso la mejora útil es documental, saber cómo se obtuvo cada posición y con qué error, y no un modelo de deriva más fino.
+
+Esta versión reemplaza a otra de 15 escenarios en la que la deriva y la caída eran discos sin dirección. Se retiraron los casos de 10 nudos y de 4,2 km de desplazamiento en la caída por falta de respaldo.
 
 ### 6. Expedición, refutación y validación no intrusiva
 

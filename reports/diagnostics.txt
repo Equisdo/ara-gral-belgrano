@@ -2,10 +2,12 @@ cell m2; box gain 121815.53826241828 0.027484178519062562
 contrast, threshold, fraction passing, injected 5 6.5 0.00972556854909796 0.010136921901627785
 contrast, threshold, fraction passing, injected 10 6.5 0.00972556854909796 0.010577657636481165
 contrast, threshold, fraction passing, injected 20 6.5 0.00972556854909796 0.010886172650878533
-seed, r95 km 1 14.943440745382997
-seed, r95 km 2 15.014444807726386
-seed, r95 km 3 14.981191644726
-seed, r95 km 4 14.93734732672483
+seed, tier areas km2 1 [162.5, 356.25, 637.5]
+seed, tier areas km2 2 [162.5, 356.25, 637.5]
+seed, tier areas km2 3 [162.5, 356.25, 637.5]
+seed, tier areas km2 4 [162.5, 356.25, 631.25]
+without drift tier areas km2 [162.5, 356.25, 637.5]
+without descent tier areas km2 [162.5, 356.25, 637.5]
 ROP 1813Z position to firing: min, longest run km 43.75 19.0
 ROP A km, bearing, mean kn needed; same over 34 min 11.7 261.7 8.7 11.1
 ROP B km, bearing, mean kn needed; same over 34 min 8.4 210.2 6.2 8.0

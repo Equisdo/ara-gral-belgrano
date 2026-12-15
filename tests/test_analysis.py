@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
-from src.analysis import SCALE, bearing, grid, distance, segment, simulate, union_area, P
+from src.analysis import (MID, SCALE, bearing, grid, descent, distance, drift, priority, segment, simulate,
+                          union_area, P)
 from src.coverage import (CORNER, along_track, catalogue_lines, gap, gebco_types, multibeam_cells, offset_from_line,
                           on_axis, points, rows, vertices_near)
 from src.polarstern import beams, clearance, pings
@@ -20,13 +21,37 @@ class TestAnalysis(unittest.TestCase):
         self.assertAlmostEqual(segment(np.array([[-1, 1], [1, 1]])), 1)
         self.assertTrue(9 < distance(P["A"], P["B"]) < 10)
 
-    def test_simulation(self):
+    def test_drift_is_directed(self):
+        east, north = drift(60, 1, 99)
+        self.assertAlmostEqual(np.hypot(east, north), 1.852)
+        self.assertAlmostEqual(np.degrees(np.arctan2(east, north)), 99)
+
+    def test_descent_follows_the_profile(self):
+        slow, fast = descent(5), descent(15)
+        np.testing.assert_allclose(slow, 3 * fast)
+        self.assertAlmostEqual(np.hypot(*slow), .30, delta=.01)
+        self.assertAlmostEqual(np.degrees(np.arctan2(*slow)), 98, delta=1)
+
+    def test_simulation_without_motion_returns_the_rounded_sources(self):
+        still = dict(minutes=(0, 0), glide=0, sink=(1e9, 1e9))
         for weight in (0, 1, .5):
-            x = simulate(2000, weight, 0, 0, 0)
+            x = simulate(2000, weight, 0, **still)
             self.assertEqual(x.shape, (2000, 2))
-            np.testing.assert_array_equal(x, simulate(2000, weight, 0, 0, 0))
+            np.testing.assert_array_equal(x, simulate(2000, weight, 0, **still))
             if weight != .5:
                 self.assertLess(np.max(np.abs(x - P["A" if weight else "B"])), .009)
+
+    def test_simulation_moves_down_drift_only(self):
+        offset = (simulate(20_000, 1, 0, glide=0) - P["A"]) * SCALE
+        half = SCALE / 120  # coordinate rounding, half a minute per axis
+        self.assertTrue((offset[:, 0] > -half[0]).all())
+        self.assertTrue((offset[:, 1] < half[1]).all())
+        # 65 min at 1.6 kn plus the slowest descent plus rounding bounds every sample.
+        self.assertLess(np.linalg.norm(offset, axis=1).max(), 3.21 + .51 + np.hypot(*half))
+
+    def test_priority_tiers_are_nested_and_minimal(self):
+        mass = np.array([[.5, .2], [.2, .1]])
+        np.testing.assert_array_equal(priority(mass, (.5, .9)), [[1, 2], [2, 0]])
 
     def test_documentary_triangle(self):
         for a, b, km in [("A", "B", 9.23), ("A", "C", 13.94), ("B", "C", 16.71)]:

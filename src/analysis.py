@@ -16,6 +16,10 @@ KM = 6371.0088 * np.pi / 180
 SCALE = KM * np.array([np.cos(np.radians(55.425)), 1])
 MID = (P["A"] + P["B"]) / 2
 N = 200_000
+CURRENT = Path("phase2/recovered/oceano/corriente_soda3_mayo1982.csv")
+CELL = 2.5  # km
+LEVELS = (.5, .8, .95)
+CASES = [(.5, 2), (.5, 5), (.5, 10), (1, 5), (0, 5)]  # weight of A, navigation sigma in km; the second is drawn
 
 
 def distance(a, b):
@@ -127,17 +131,56 @@ def union_area(keys, radius=9.26, step=.02):
     return covered.sum()*step**2
 
 
-def simulate(n, weight, sigma, velocity, ratio, seed=19820502):
-    """Sensitivity experiment, not a fitted posterior. Units km, knots, m/m."""
+def drift(minutes, knots, heading):
+    """Surface displacement, km east and north, towards a heading in degrees."""
+    angle = np.radians(heading)
+    return np.stack([np.sin(angle), np.cos(angle)], -1) * np.asarray(
+        1.852*np.asarray(minutes)/60*knots)[..., None]
+
+
+def descent(speed, depth=4200):
+    """Advection, km east and north, of a body sinking at constant speed (m/s) through the modelled current."""
+    z, *current = np.genfromtxt(CURRENT, delimiter=",", names=True, usecols=("depth_m", "u_mean", "v_mean"),
+                                unpack=True)
+    wet = current[0] > -1e10  # the reanalysis marks cells below the sea floor with -1e20
+    fine = np.arange(.5, depth)
+    integral = np.array([np.interp(fine, z[wet], c[wet]).sum() for c in current])
+    return integral / np.asarray(speed, dtype=float)[..., None] / 1000
+
+
+def simulate(n, weight, sigma, seed=19820502, minutes=(0, 65), knots=(.5, 1.6), heading=(99, 140),
+             sink=(3, 15), glide=.1):
+    """Sensitivity experiment, not a fitted posterior. Every (low, high) pair is sampled uniformly."""
     rng = np.random.default_rng(seed)
     origin = np.where((rng.random(n)<weight)[:, None], P["A"], P["B"])
     rounding = rng.uniform(-.5, .5, (n, 2))/60
     offset = rng.normal(0, sigma, (n, 2))
-    for limit in (velocity * 1.852 * 65/60, 4.2 * ratio):
-        angle = rng.uniform(0, 2*np.pi, n)
-        offset += (limit*np.sqrt(rng.random(n)))[:, None]*np.column_stack(
-            (np.cos(angle), np.sin(angle)))
+    offset += drift(*(rng.uniform(*pair, n) for pair in (minutes, knots, heading)))
+    offset += descent(rng.uniform(*sink, n))
+    offset += (4.2*glide*np.sqrt(rng.random(n)))[:, None]*drift(60, 1/1.852, rng.uniform(0, 360, n))
     return origin + rounding + offset/SCALE
+
+
+def density(points, limit=60):
+    """Share of the samples per square cell, rows north to south, around the documentary midpoint."""
+    bins = np.arange(-limit, limit+CELL/2, CELL)
+    return np.histogram2d(*((points-MID)*SCALE).T, bins=bins)[0].T[::-1]/len(points)
+
+
+def priority(mass, levels=LEVELS):
+    """Tier of each cell: 1 for the fewest cells holding the first share, and so on; 0 outside them all."""
+    order = np.argsort(-mass, axis=None, kind="stable")
+    before = np.cumsum(mass.flat[order]) - mass.flat[order]
+    tiers = np.zeros(mass.size, dtype=int)
+    for tier, level in reversed(list(enumerate(levels, 1))):
+        tiers[order[before < level-1e-9]] = tier
+    return tiers.reshape(mass.shape)
+
+
+def tier_areas(mass):
+    """Cumulative km2 of the tiers."""
+    tiers = priority(mass)
+    return [float(((tiers > 0) & (tiers <= t)).sum()*CELL**2) for t in range(1, len(LEVELS)+1)]
 
 
 def scenarios():
@@ -145,19 +188,24 @@ def scenarios():
     print("AC, BC km; bearing A to C deg", distance(P["A"], P["C"]), distance(P["B"], P["C"]),
           bearing(P["A"], P["C"]))
     print("union of 5 nm discs km2: AB, ABC", *[union_area(k).round(1) for k in ("AB", "ABC")])
+    for speed in (3, 5, 15):
+        east, north = descent(speed)
+        print("descent m/s, km, deg", speed, np.hypot(east, north).round(2),
+              np.degrees(np.arctan2(east, north)).round(1))
     with open("simulations/sensitivity.csv", "w") as f:
-        f.write("weight_A,sigma_km,v_knots,ratio,r50_km,r90_km,r95_km,outside_union_5nm,west_of_mid\n")
-        for pars in [(w, s, v, r) for w in [0, .5, 1] for s, v, r in [
-                (0, 0, 0), (2, 1.6, .1), (5, 1.6, .1), (10, 3.2, 1), (5, 10, 1)]]:
-            points = simulate(N, *pars)
-            radius = np.linalg.norm((points-MID)*SCALE, axis=1)
+        f.write("weight_A,sigma_km,shift_km,shift_deg,major_km,minor_km,major_axis_deg,"
+                "area50_km2,area80_km2,area95_km2,outside_union_5nm\n")
+        for weight, sigma in CASES:
+            points = simulate(N, weight, sigma)
+            source = weight*P["A"] + (1-weight)*P["B"]
+            east, north = ((points-source)*SCALE).mean(0)
+            spread, axes = np.linalg.eigh(np.cov(((points-MID)*SCALE).T))
             nearest = np.minimum.reduce([np.linalg.norm((points-P[k])*SCALE, axis=1) for k in "AB"])
-            row = [*pars, *np.percentile(radius, [50, 90, 95]), (nearest>9.26).mean(),
-                   (points[:, 0]<MID[0]).mean()]
+            row = [weight, sigma, np.hypot(east, north), np.degrees(np.arctan2(east, north)) % 360,
+                   *np.sqrt(spread[::-1]), np.degrees(np.arctan2(*axes[:, 1])) % 180,
+                   *tier_areas(density(points)), (nearest>9.26).mean()]
             f.write(",".join(f"{v:.6f}" for v in row)+"\n")
-    points = simulate(N, .5, 5, 1.6, .1)
-    bins = np.arange(-35, 36, 5)
-    mass = np.histogram2d(*((points-MID)*SCALE).T, bins=bins)[0].T[::-1]/N
+    mass = density(simulate(N, *CASES[1]), 30)
     np.savetxt("simulations/mass.csv", mass, delimiter=",", fmt="%.8f")
     print("mass retained", mass.sum())
     return mass

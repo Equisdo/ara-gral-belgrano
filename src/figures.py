@@ -2,7 +2,8 @@
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from . import coverage, polarstern, rop
-from .analysis import MID, P, SCALE, grid, DATA, simulate, N
+from .analysis import (CASES, CELL, DATA, LEVELS, MID, N, P, SCALE, density, grid, priority, simulate,
+                       tier_areas)
 
 WHITE, NAVY = "#eff6fb", "#0b1c30"
 
@@ -55,26 +56,33 @@ def charts():
 
 def probability():
     mass = np.loadtxt("simulations/mass.csv", delimiter=",")
-    page, draw, label = canvas((1150, 890), "02   /   Frecuencia simulada por celda de 5 × 5 km",
+    tiers, areas = priority(mass), tier_areas(mass)
+    page, draw, label = canvas((1150, 890), "02   /   Prioridad de búsqueda simulada",
                                "Escenario ilustrativo   ·   No es una localización ni una región de confianza observacional")
-    for (i, j), value in np.ndenumerate(mass):
-        x, y = 88+48*j, 140+48*i
-        t = np.sqrt(value/mass.max())
-        c = tuple((np.array([18,48,80])+t*np.array([224,152,24])).astype(int))
-        draw.rectangle((x,y,x+46,y+46),fill=c)
-        if value >= .001:
-            label(x+4,y+1,f"{100*value:.1f}",14,NAVY if t>.55 else WHITE)
+    side = 28
+    scale = side/CELL
+    left, top, limit = 88, 140, len(mass)*CELL/2
+    fills = ["#123050", "#f8c068", "#b58a4c", "#4f6670"]
+    for (i, j), tier in np.ndenumerate(tiers):
+        x, y = left+side*j, top+side*i
+        draw.rectangle((x,y,x+side-2,y+side-2),fill=fills[tier])
     for k in "ABC":
         east, north = (P[k]-MID)*SCALE
-        mark(draw, k, 88+9.6*(35+east), 140+9.6*(35-north), 9)
-    for i in range(0, 15, 2):
-        label(36,129+i*48,str(35-5*i),17)
-        label(74+i*48,824,str(5*i-35),17)
-    for i, s in enumerate(["Norte ↑   /   Este →", "Distancias en km", "Origen: punto medio A–B", "", "Valores en % por celda",
-            "Sin cifra: menos de 0,1 %", "", "200.000 realizaciones", "A y B con igual peso", "σ de navegación: 5 km",
-            "Superficie: hasta 1,6 kn", "Descenso: hasta 0,42 km", "", "Parámetros hipotéticos,", "no observaciones.",
-            "", "C: cita de tercer orden,", "fuera de la simulación."]):
-        label(800,150+39*i,s,21,WHITE if i not in (4,13,14,16,17) else "#ffcc78")
+        mark(draw, k, left+scale*(limit+east), top+scale*(limit-north), 9)
+    for km in range(-30, 31, 10):
+        label(36,top-11+scale*(limit-km),str(km),17)
+        label(left-14+scale*(limit+km),824,str(km),17)
+    for i, s in enumerate(["Norte ↑   /   Este →", "Distancias en km", "Origen: punto medio A–B"]):
+        label(800,140+36*i,s)
+    label(800,270,"Frecuencia acumulada, km²",19,"#ffcc78")
+    for i, (level, area) in enumerate(zip(LEVELS, areas)):
+        draw.rectangle((800,308+36*i,822,330+36*i),fill=fills[i+1])
+        label(834,307+36*i,f"{100*level:.0f} %:  {area:.0f} km²")
+    for i, s in enumerate(["200.000 realizaciones", "A y B con igual peso", "σ de navegación: 5 km", "Deriva: 0–65 min, 0,5–1,6 kn",
+                           "hacia 99°–140°", "Caída: 3–15 m/s, corriente", "media de mayo de 1982", "",
+                           "Parámetros supuestos: ordenan", "áreas, no localizan el casco.", "",
+                           "C: cita de tercer orden,", "fuera de la simulación."]):
+        label(800,440+29*i,s,19,WHITE if i < 8 else "#ffcc78")
     page.save("maps/scenario.png")
 
 
@@ -90,8 +98,9 @@ def checks():
         print("contrast, threshold, fraction passing, injected", contrast, threshold,
               (residual>threshold).mean(), (residual+contrast*gain>threshold).mean())
     for seed in (1,2,3,4):
-        x = simulate(N,.5,5,1.6,.1,seed)
-        print("seed, r95 km",seed,np.percentile(np.linalg.norm((x-MID)*SCALE,axis=1),95))
+        print("seed, tier areas km2", seed, tier_areas(density(simulate(N, *CASES[1], seed=seed))))
+    for name, still in [("drift", dict(minutes=(0, 0))), ("descent", dict(sink=(1e9, 1e9), glide=0))]:
+        print("without", name, "tier areas km2", tier_areas(density(simulate(N, *CASES[1], **still))))
 
 
 if __name__ == "__main__":

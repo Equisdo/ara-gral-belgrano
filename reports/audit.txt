@@ -58,4 +58,7 @@ nearest vertex of each, km [('RA188-16', 12.98), ('TF89-90', 7.58), ('19920028',
 AB km 9.22537363260102
 AC, BC km; bearing A to C deg 13.940631496304501 16.707568417864938 217.040473657688
 union of 5 nm discs km2: AB, ABC 432.9 660.9
+descent m/s, km, deg 3 0.5 97.8
+descent m/s, km, deg 5 0.3 97.8
+descent m/s, km, deg 15 0.1 97.8
 mass retained 1.0

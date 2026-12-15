@@ -50,6 +50,9 @@ Los datos conservan las condiciones de sus autores y no se redistribuyen, salvo 
 - `phase2/recovered/ukho/`: contiene información del sector público del UK Hydrographic Office, bajo
   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 - `phase2/recovered/coac_coop/`: transcripción parcial de un documento público de la Armada Argentina.
+- `phase2/recovered/oceano/`: perfil de corriente de mayo de 1982 extraído de
+  [SODA 3.15.2](http://dsrs.atmos.umd.edu/DATA/soda3.15.2/REGRIDED/ocean/soda3.15.2_mn_ocean_reg_1982.nc)
+  (University of Maryland), media de dos celdas vecinas en m/s; los valores de −1e20 son relleno bajo el fondo.
 - `phase2/verification/`: origen, hash y licencia en su [README](phase2/verification/README.md).
 
 Esos últimos y los mapas usan datos de NOAA/NCEI, GEBCO 2026, GMRT, Alfred Wegener Institute ([PANGAEA 763235](https://doi.org/10.1594/PANGAEA.763235), CC BY 3.0) e

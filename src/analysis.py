@@ -16,6 +16,7 @@ KM = 6371.0088 * np.pi / 180
 SCALE = KM * np.array([np.cos(np.radians(55.425)), 1])
 MID = (P["A"] + P["B"]) / 2
 N = 200_000
+MISPLACED = {"RA188-16"}  # filed by NCEI with latitude and longitude exchanged; see src/trackline.py
 CURRENT = Path("phase2/recovered/oceano/corriente_soda3_mayo1982.csv")
 CELL = 2.5  # km
 LEVELS = (.5, .8, .95)
@@ -107,6 +108,8 @@ def survey():
             near = []
             for f in lines["features"]:
                 a = f["attributes"]
+                if a["SURVEY_ID"] in MISPLACED:
+                    continue
                 d = min(segment((np.array(p)-point)*SCALE)
                         for p in f["geometry"]["paths"] if len(p)>1)
                 near.append((float(round(d,2)), a["SURVEY_ID"], a["START_YR"]))

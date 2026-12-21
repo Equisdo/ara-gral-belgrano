@@ -2,6 +2,7 @@ import unittest
 import numpy as np
 from src.analysis import (MID, SCALE, bearing, grid, descent, distance, drift, priority, segment, simulate,
                           union_area, P)
+from src import trackline
 from src.coverage import (CORNER, along_track, catalogue_lines, gap, gebco_types, multibeam_cells, offset_from_line,
                           on_axis, points, rows, vertices_near)
 from src.polarstern import beams, clearance, pings
@@ -152,7 +153,7 @@ class TestAnalysis(unittest.TestCase):
         self.assertGreater(share, .95)
 
     def test_brazilian_cruise_in_catalogue_and_grid(self):
-        # The line listed by NCEI lingers near B; the grid cells of that name belong to another track.
+        # As filed, the line lingers near B and misses its own grid cells: the axes are exchanged.
         line = catalogue_lines()["RA188-16"]
         self.assertEqual(sum(vertices_near(line, P["B"])), 40)
         self.assertEqual(len(vertices_near(line, P["B"])), 2)
@@ -177,3 +178,23 @@ class TestAnalysis(unittest.TestCase):
             nearest, gap_to_beam = clearance(P[key], soundings)
             self.assertAlmostEqual(nearest, km, delta=.01)
             self.assertGreater(gap_to_beam, short)
+
+    def test_brazilian_file_has_its_axes_swapped(self):
+        # Two references that do not come from NCEI: IBCSO source cells and GMRT depths.
+        filed, swapped = trackline.grid_match(False), trackline.grid_match(True)
+        self.assertGreater(np.median(filed), 80)
+        self.assertLess(swapped.max(), 1.5)
+        filed, swapped = trackline.depth_mismatch(False), trackline.depth_mismatch(True)
+        self.assertGreater(np.median(filed), 2500)
+        self.assertLess(np.median(swapped), 20)
+
+    def test_brazilian_cruise_never_came_near(self):
+        for key, filed, real in [("A", .79, 184.8), ("B", 1.96, 192.4), ("C", .17, 177.1)]:
+            self.assertAlmostEqual(trackline.closest(P[key], False), filed, delta=.01)
+            self.assertAlmostEqual(trackline.closest(P[key], True), real, delta=.1)
+
+    def test_discovery_soundings_near_the_positions(self):
+        for key, km in [("A", 12.79), ("B", 3.67), ("C", 10.94)]:
+            nearest, depth = trackline.discovery(P[key])
+            self.assertAlmostEqual(nearest, km, delta=.01)
+            self.assertTrue(4100 < depth < 4200)

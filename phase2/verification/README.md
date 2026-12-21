@@ -1,7 +1,7 @@
 # verification/ — extractos del cotejo de la Fase II
 
 Capturado el 2026-12-14. Son recortes pequeños de descargas públicas, hechos para poder repetir sin
-red los controles de `src/coverage.py`. Ningún archivo contiene profundidades, haces ni ecogramas.
+red los controles de `src/coverage.py`. Los extractos de RA188-16 y D172, agregados el 21/12/2026, traen profundidades; los demás, no. Ninguno contiene haces ni ecogramas.
 Los originales no se versionan; se identifican por URL y SHA-256.
 
 | Archivo | Qué contiene |
@@ -13,6 +13,9 @@ Los originales no se versionan; se identifican por URL y SHA-256.
 | `ibcso_11442.csv` | Celdas de la fuente 11442 a menos de 170 km de B |
 | `ibcso_ra188-16.csv` | Todas las celdas que IBCSO atribuye a `ra188-16.xyz` (identificador 10739) |
 | `ibcso_sources.csv` | Nombre, organismo, año y tipo de cada fuente según la tabla pública de la versión 2 |
+| `ra188-16_track.csv` | Filas del archivo de NCEI más próximas a cada celda de IBCSO y a A, B y C, en las dos lecturas de los ejes. Coordenadas tal como vienen en el archivo |
+| `ra188-16_gmrt.csv` | 90 sondas repartidas por toda la campaña y la profundidad de GMRT en cada lectura (PointServer, 21/12/2026) |
+| `d172_1988-02-26.csv` | Sondas de D172_878 a menos de 30 km de A, B o C |
 
 ## Originales
 
@@ -24,6 +27,7 @@ Los originales no se versionan; se identifican por URL y SHA-256.
 | [PANGAEA 763235](https://doi.org/10.1594/PANGAEA.763235), navegación con enlaces a los archivos crudos | `9aac7b36233ddf10bb546b28721d1645e5aab7468cf783abf389ebdc1e117552` | CC-BY 3.0 |
 | [IBCSO 2025, identificador de fuente](https://ibcso.org/wp-content/uploads/_ANNUAL/IBCSO_RID.tif), EPSG:9354, 500 m ([página](https://ibcso.org/ibcso-2025-annual-release/)) | `0616649a1f2cfd3ea9668d16a757ada75cea255fc3a9f1129712a759f2cb7371` | CC-BY |
 | [IBCSO v2, tabla de metadatos](https://download.pangaea.de/reference/110802/attachments/IBCSO_v_2_metadata_table.xlsx) | `8834261547eb922dda8ea2b76d94974f2c19e7dd49aa2c3577cdad7fe092c993` | CC-BY 4.0 |
+| Archivo ZIP, entrega de NCEI por FTP del 16/12/2026: RA188-16 y D172_878 | `f98fe7b43f24065698c8927f8d82bfb935968f1c0d3d3e92141ac7f56cfbdb60` | NOAA |
 
 ## WODselect, respuestas literales
 
@@ -64,7 +68,25 @@ aparece una temperatura media mensual del aire de Ushuaia. Los otros 156 no se p
   a 0,80 km de A y su última celda está a 0,59 km de B. Más allá, la siguiente está a 7,3 km, al sur.
 - `ra172-11.xyz` (10738) sigue la línea de NCEI de ese nombre: mediana 0,3 km, todas sus celdas a menos
   de 2 km. `ra188-16.xyz` (10739) no sigue la suya: mediana 89,5 km, 3 de 1.090 celdas a menos de 2 km.
-  Su extremo occidental, 67,0° O, cae fuera de los límites que NCEI declara (64,14 a 22,97° O).
+  Su extremo occidental, 67,0° O, cae fuera de los límites que NCEI declara (64,14 a 22,97° O). Explicado el 21/12/2026: ver la sección siguiente.
+
+## RA188-16, ejes intercambiados
+
+El archivo de NCEI (860.154 sondas, sin fecha ni hora por fila) guarda la latitud en el campo de longitud y al
+revés. Lo mismo ocurre en el formato a77, en los límites del encabezado y en la línea del catálogo.
+
+| Control | Como viene | Ejes corregidos |
+|---|---:|---:|
+| Distancia de las 1.090 celdas de IBCSO a la derrota, mediana y máxima, km | 89,18 y 247,49 | 0,13 y 0,34 |
+| Diferencia con GMRT en 90 sondas, mediana, m | 3.013 | 12 |
+| Distancia mínima a A, B y C, km | 0,79, 1,96 y 0,17 | 184,85, 192,44 y 177,15 |
+
+La primera sonda es un ejemplo: 43,14° S 22,98° O en el archivo; 22,98° S 43,14° O corregida, en Río de
+Janeiro. GMRT e IBCSO pueden incluir esta campaña, de modo que no miden la exactitud de las sondas; sí
+distinguen entre las dos lecturas. La cotejada es la posición, no la calidad de cada profundidad.
+
+El control del 16/12/2026 había dado por buena la navegación y por inservibles las profundidades. Era al
+revés: la pista fue que la derrota repite la misma profundidad en sus propios cruces, con 1,2 m de mediana.
 
 ## Límites
 

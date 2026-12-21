@@ -13,8 +13,8 @@ nearest masked grid km 15.47
 AMLR92 40.51
 VANC05MV 30.49
 NBP1103 23.68
-nearest tracklines [(0.76, 'RA188-16', 2015.0), (0.9, 'SHACK_75', 1975.0), (1.33, '19920028', 1990.0), (3.03, 'FDRK02MV', 1975.0), (9.25, 'ANTIV4', 1986.0)]
-nearest vertex of each, km [('RA188-16', 2.62), ('SHACK_75', 40.72), ('19920028', 2.72), ('FDRK02MV', 34.06), ('ANTIV4', 37.79)]
+nearest tracklines [(0.9, 'SHACK_75', 1975.0), (1.33, '19920028', 1990.0), (3.03, 'FDRK02MV', 1975.0), (9.25, 'ANTIV4', 1986.0), (10.35, 'D172_878', 1987.0)]
+nearest vertex of each, km [('SHACK_75', 40.72), ('19920028', 2.72), ('FDRK02MV', 34.06), ('ANTIV4', 37.79), ('D172_878', 19.62)]
 B J nm, cape nm/deg, oil km/deg [ 14.49  93.17 297.04  14.74 112.24]
 nearest masked grid km 11.82
 5 km: n, depth p05/50/95, TID 10/11/41 %, GMRT % 644 [4152. 4162. 4175.] [ 8.85  0.   91.15] 0.0
@@ -23,8 +23,8 @@ nearest masked grid km 11.82
 AMLR92 43.83
 VANC05MV 38.13
 NBP1103 29.43
-nearest tracklines [(1.13, 'D172_878', 1987.0), (1.82, 'SHACK_75', 1975.0), (1.98, 'RA188-16', 2015.0), (6.4, '19920028', 1990.0), (7.22, 'FDRK02MV', 1975.0)]
-nearest vertex of each, km [('D172_878', 16.47), ('SHACK_75', 35.68), ('RA188-16', 2.02), ('19920028', 6.7), ('FDRK02MV', 42.01)]
+nearest tracklines [(1.13, 'D172_878', 1987.0), (1.82, 'SHACK_75', 1975.0), (6.4, '19920028', 1990.0), (7.22, 'FDRK02MV', 1975.0), (9.2, 'SHACK_73', 1973.0)]
+nearest vertex of each, km [('D172_878', 16.47), ('SHACK_75', 35.68), ('19920028', 6.7), ('FDRK02MV', 42.01), ('SHACK_73', 67.25)]
 J J nm, cape nm/deg, oil km/deg [  0.   107.24 294.7   12.6  269.92]
 nearest masked grid km 2.06
 5 km: n, depth p05/50/95, TID 10/11/41 %, GMRT % 644 [4131. 4142. 4152.] [  0. 100.   0.] 23.7
@@ -53,8 +53,8 @@ nearest masked grid km 4.66
 AMLR92 27.5
 VANC05MV 38.31
 NBP1103 12.75
-nearest tracklines [(0.38, 'RA188-16', 2015.0), (7.58, 'TF89-90', 1989.0), (7.81, '19920028', 1990.0), (9.39, 'FDRK02MV', 1975.0), (9.93, 'SHACK_73', 1973.0)]
-nearest vertex of each, km [('RA188-16', 12.98), ('TF89-90', 7.58), ('19920028', 13.34), ('FDRK02MV', 43.43), ('SHACK_73', 77.21)]
+nearest tracklines [(7.58, 'TF89-90', 1989.0), (7.81, '19920028', 1990.0), (9.39, 'FDRK02MV', 1975.0), (9.93, 'SHACK_73', 1973.0), (10.72, 'D172_878', 1987.0)]
+nearest vertex of each, km [('TF89-90', 7.58), ('19920028', 13.34), ('FDRK02MV', 43.43), ('SHACK_73', 77.21), ('D172_878', 11.06)]
 AB km 9.22537363260102
 AC, BC km; bearing A to C deg 13.940631496304501 16.707568417864938 217.040473657688
 union of 5 nm discs km2: AB, ABC 432.9 660.9

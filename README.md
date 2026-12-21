@@ -17,6 +17,7 @@ búsqueda. Cualquier trabajo de campo corresponde a las autoridades argentinas c
 | `src/analysis.py` | Distancias entre posiciones publicadas, tipos de dato de GEBCO y simulación de sensibilidad con parámetros hipotéticos |
 | `src/rop.py` | Coherencia interna del parte público del HMS *Conqueror* |
 | `src/coverage.py` | Campañas y tipos de dato cercanos a cada posición; no contiene sondeos |
+| `src/trackline.py` | Sondas de RA188-16 y D172_878 entregadas por NCEI; muestra que el archivo de RA188-16 tiene latitud y longitud intercambiadas |
 | `src/polarstern.py` | Lectura del sondeo crudo del Polarstern del 17/3/1995 y alcance de su franja |
 | `src/figures.py` | Figuras y controles |
 

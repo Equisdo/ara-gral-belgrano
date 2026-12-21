@@ -1,7 +1,7 @@
 """Local report graphics; grid origin is the documentary midpoint, not a fix."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from . import coverage, polarstern, rop
+from . import coverage, polarstern, rop, trackline
 from .analysis import (CASES, CELL, DATA, LEVELS, MID, N, P, SCALE, density, grid, priority, simulate,
                        tier_areas)
 
@@ -110,3 +110,4 @@ if __name__ == "__main__":
     rop.check()
     coverage.check()
     polarstern.check()
+    trackline.check()

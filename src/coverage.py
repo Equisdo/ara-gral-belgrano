@@ -92,7 +92,7 @@ def check():
     along = on_axis(unknown, P["B"], P["A"], 3)
     print("Coverage IBCSO source 11442: km to A, B; cells within 3 km of axis B to A, first and last km",
           *[round(gap(unknown, P[k]), 2) for k in "AB"], len(along), round(along[0], 2), round(along[-1], 2))
-    # NCEI and IBCSO use the name RA188-16 for tracks that do not coincide.
+    # As filed by NCEI, RA188-16 does not follow its IBCSO cells: its axes are exchanged (src/trackline.py).
     brazil, line = points(rows("ibcso_ra188-16.csv")), lines["RA188-16"]
     offset = offset_from_line(brazil, line)
     print("Coverage NCEI line RA188-16: vertices within 10 km by path, A, B, C",

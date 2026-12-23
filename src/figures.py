@@ -8,6 +8,11 @@ from .analysis import (CASES, CELL, DATA, LEVELS, MID, N, P, SCALE, density, gri
 WHITE, NAVY = "#eff6fb", "#0b1c30"
 
 
+def whole(value):
+    """Round half up, as the tables of the report do; format() would turn 162.5 into 162."""
+    return int(value + .5)
+
+
 def canvas(size, title, sub):
     page = Image.new("RGB", size, NAVY)
     draw = ImageDraw.Draw(page)
@@ -57,7 +62,7 @@ def charts():
 def probability():
     mass = np.loadtxt("simulations/mass.csv", delimiter=",")
     tiers, areas = priority(mass), tier_areas(mass)
-    page, draw, label = canvas((1150, 890), "02   /   Prioridad de búsqueda simulada",
+    page, draw, label = canvas((1150, 890), "02   /   Frecuencia simulada según los supuestos",
                                "Escenario ilustrativo   ·   No es una localización ni una región de confianza observacional")
     side = 28
     scale = side/CELL
@@ -77,10 +82,10 @@ def probability():
     label(800,270,"Frecuencia acumulada, km²",19,"#ffcc78")
     for i, (level, area) in enumerate(zip(LEVELS, areas)):
         draw.rectangle((800,308+36*i,822,330+36*i),fill=fills[i+1])
-        label(834,307+36*i,f"{100*level:.0f} %:  {area:.0f} km²")
+        label(834,307+36*i,f"{100*level:.0f} %:  {whole(area)} km²")
     for i, s in enumerate(["200.000 realizaciones", "A y B con igual peso", "σ de navegación: 5 km", "Deriva: 0–65 min, 0,5–1,6 kn",
                            "hacia 99°–140°", "Caída: 3–15 m/s, corriente", "media de mayo de 1982", "",
-                           "Parámetros supuestos: ordenan", "áreas, no localizan el casco.", "",
+                           "Parámetros supuestos: no", "localizan el casco ni", "ordenan una búsqueda.", "",
                            "C: cita de tercer orden,", "fuera de la simulación."]):
         label(800,440+29*i,s,19,WHITE if i < 8 else "#ffcc78")
     page.save("maps/scenario.png")

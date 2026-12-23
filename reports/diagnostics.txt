@@ -13,6 +13,8 @@ ROP A km, bearing, mean kn needed; same over 34 min 11.7 261.7 8.7 11.1
 ROP B km, bearing, mean kn needed; same over 34 min 8.4 210.2 6.2 8.0
 ROP C km, bearing, mean kn needed; same over 34 min 23.7 237.2 17.6 22.6
 ROP text, target at firing by dead reckoning: 55 20.7 S 61 31.8 W; km to A, B, C 6.2 13.8 19.4
+ROP target course, knots needed between the 1820Z and 1839Z solutions; logged 274, 10 212.7 15.5
+ROP typed 2000Z position to that target at firing, kyd; logged range to the datum 26 58.8
 ROP text, 2004Z datum 272 deg 26 kyd from typed 2000Z position: 55 42.1 S 61 21.1 W; km to A, B, C 35.5 28.3 30.0
 ROP 2 May chart, drawn bar, plotted datum: 55 22.9 S 61 32.3 W; km to A, B, C 2.1 10.8 15.5
 ROP 2 May chart, 0800Z position, plotted datum: 55 26.6 S 61 23.0 W; km to A, B, C 10.7 2.2 18.9

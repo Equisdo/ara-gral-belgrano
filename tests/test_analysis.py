@@ -1,13 +1,15 @@
 import unittest
+from pathlib import Path
 import numpy as np
 from src.analysis import (MID, SCALE, bearing, grid, descent, distance, drift, priority, segment, simulate,
                           union_area, P)
 from src import trackline
 from src.coverage import (CORNER, along_track, catalogue_lines, gap, gebco_types, multibeam_cells, offset_from_line,
                           on_axis, points, rows, vertices_near)
+from src.figures import whole
 from src.polarstern import beams, clearance, pings
-from src.rop import (CHARTS, FIX, LOG, MAY_2, NOTE, advance, dm, later_statements, logged_run, own_track,
-                     plotted, target_at_firing)
+from src.rop import (CHARTS, FIX, KYD, LATER, LOG, MAY_2, NOTE, TARGET, advance, dm, implied_target_run,
+                     later_statements, logged_run, own_track, plotted, target_at_firing)
 
 
 class TestAnalysis(unittest.TestCase):
@@ -92,6 +94,16 @@ class TestAnalysis(unittest.TestCase):
         for minute, expected in {20: (6.21, 13.77, 19.36), 39: (2.18, 7.24, 13.28), 56: (7.20, 5.33, 19.02)}.items():
             km = [float(distance(target_at_firing(minute), P[k])) for k in "ABC"]
             np.testing.assert_allclose(km, expected, atol=.02)
+
+    def test_assumed_course_contradicts_the_logged_target(self):
+        # Holding 225 after 1822Z needs a target running SSW, against 274 degrees and 10 knots as logged.
+        course, knots = implied_target_run(20, 39)
+        self.assertAlmostEqual(course, 213, delta=1)
+        self.assertAlmostEqual(knots, 15.5, delta=.1)
+        self.assertGreater(TARGET[0][1] - course, 45)
+
+    def test_typed_2000z_position_misses_the_logged_datum_range(self):
+        self.assertAlmostEqual(float(distance(LATER, target_at_firing(20)))/KYD, 59, delta=1)  # the folio logs 26
 
     def test_own_track_matches_logged_run(self):
         start, one_leg = own_track(13), own_track(16)
@@ -194,7 +206,16 @@ class TestAnalysis(unittest.TestCase):
             self.assertAlmostEqual(trackline.closest(P[key], True), real, delta=.1)
 
     def test_discovery_soundings_near_the_positions(self):
-        for key, km in [("A", 12.79), ("B", 3.67), ("C", 10.94)]:
+        for key, km in [("A", 12.78), ("B", 3.67), ("C", 10.94)]:
             nearest, depth = trackline.discovery(P[key])
-            self.assertAlmostEqual(nearest, km, delta=.01)
+            self.assertAlmostEqual(nearest, km, delta=.005)
             self.assertTrue(4100 < depth < 4200)
+
+    def test_areas_round_half_up_as_in_the_report(self):
+        self.assertEqual([whole(v) for v in (162.5, 356.25, 637.5)], [163, 356, 638])
+
+    def test_every_recovered_file_has_a_hash(self):
+        listed = {line.split(maxsplit=1)[1] for line in Path("sources/sha256").read_text().splitlines()}
+        found = {str(f) for folder in ("phase2/recovered", "phase2/verification") for f in Path(folder).rglob("*")
+                 if f.is_file() and f.name != "README.md"}
+        self.assertEqual(sorted(found - listed), [])

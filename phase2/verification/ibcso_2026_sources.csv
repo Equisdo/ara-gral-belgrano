@@ -1,0 +1,17 @@
+rid,in_2026_coverage,organisation,ship,cruise,year,type,km_A,km_B,km_C
+11434,yes,National Geospatial-Intelligence Agency,,,,Singlebeam,0.29,8.98,
+10161,yes,NOAA National Centers for Environmental Information,RV Melville,FDRK02MV,1975,Singlebeam,0.34,4.15,
+11442,no,,,,,,0.80,0.59,
+10817,yes,Alfred Wegener Institute for Polar and Marine Research,FS Polarstern,ANT-XII/3,1995,Multibeam,,,0.80
+10304,yes,NOAA National Centers for Environmental Information,RSS Shackleton,SHACK_75,1975,Singlebeam,1.66,4.32,
+10026,yes,NOAA National Centers for Environmental Information,HMS Endurance,19920028,1990,Singlebeam,1.77,6.12,7.95
+10783,yes,Marine Geoscience Data System,RV Vema,V3103,1974,Singlebeam,1.87,4.69,11.94
+10545,yes,Marine Geoscience Data System,RV Laurence M. Gould,LMG0404,2004,Singlebeam,11.90,11.79,1.92
+10110,yes,NOAA National Centers for Environmental Information,RRS Discovery,D172_878,1987,Singlebeam,,3.46,11.07
+11123,yes,NOAA National Centers for Environmental Information,RV Nathaniel B. Palmer,NBP1103,2011,Multibeam,,,4.49
+10753,yes,Marine Geoscience Data System,RV Robert D. Conrad,RC1606,1973,Singlebeam,4.64,,9.95
+10535,yes,Marine Geoscience Data System,RV Laurence M. Gould,LMG0502,2005,Singlebeam,6.51,7.06,
+10837,yes,Alfred Wegener Institute for Polar and Marine Research,FS Polarstern,ANT-XXII/4,2005,Multibeam,6.95,7.27,
+10303,yes,NOAA National Centers for Environmental Information,RSS Shackleton,SHACK_73,1973,Singlebeam,,8.53,9.69
+10082,yes,NOAA National Centers for Environmental Information,FS Polarstern,ANT-IV/4,1986,Singlebeam,10.31,9.10,
+10871,yes,British Antarctic Survey,RRS James Clark Ross,JR141,2006,Multibeam,,11.36,

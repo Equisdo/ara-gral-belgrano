@@ -3,12 +3,15 @@
 Estudio documental sobre la incertidumbre de las posiciones publicadas del crucero ARA *General Belgrano*,
 hundido el 2 de mayo de 1982. Este repositorio contiene el informe, el código, las pruebas y las referencias.
 
-**[Leer el informe](reports/informe.md)** · [Fuentes](sources/archivo.md) · [Mapas](maps/) · [Resultados numéricos](reports/audit.txt)
+**[Leer el informe](reports/informe.md)** · [Fuentes](sources/archivo.md) · [Fe de erratas](phase2/erratas.md) · [Mapas](maps/) · [Resultados numéricos](reports/audit.txt)
 
 **No localiza el naufragio.** El casco no está identificado en ninguna de las fuentes consultadas. El sitio es un
-lugar de memoria donde murieron 323 personas. Los mapas muestran
-posiciones ya publicadas y un ensayo con parámetros hipotéticos: no son cartas de navegación ni objetivos de
-búsqueda. Cualquier trabajo de campo corresponde a las autoridades argentinas competentes.
+lugar de memoria: la [Ley 25.546](https://www.argentina.gob.ar/normativa/nacional/ley-25546-71524/texto) lo declaró
+tumba de guerra de «los trescientos veintitrés (323) tripulantes que allí reposan». El
+[registro del UKHO](phase2/recovered/ukho/record_56749.tsv) dice 321 muertos.
+
+Los mapas muestran posiciones ya publicadas y un ensayo con parámetros hipotéticos: no son cartas de navegación ni
+objetivos de búsqueda. Cualquier trabajo de campo corresponde a las autoridades argentinas competentes.
 
 ## Qué hace
 
@@ -50,7 +53,10 @@ Los datos conservan las condiciones de sus autores y no se redistribuyen, salvo 
 
 - `phase2/recovered/ukho/`: contiene información del sector público del UK Hydrographic Office, bajo
   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
-- `phase2/recovered/coac_coop/`: transcripción parcial de un documento público de la Armada Argentina.
+- `phase2/recovered/coac_coop/`: transcripciones parciales de documentos de la Armada Argentina publicados por el
+  programa Archivos Abiertos del Ministerio de Defensa. Cada archivo indica las unidades leídas.
+- `phase2/recovered/archives/`: extractos y paráfrasis de documentos de las Naciones Unidas, del Parlamento británico, del
+  Departamento de Estado de Estados Unidos y de una publicación de GCHQ, con sus enlaces.
 - `phase2/recovered/oceano/`: perfil de corriente de mayo de 1982 extraído de
   [SODA 3.15.2](http://dsrs.atmos.umd.edu/DATA/soda3.15.2/REGRIDED/ocean/soda3.15.2_mn_ocean_reg_1982.nc)
   (University of Maryland), media de dos celdas vecinas en m/s; los valores de −1e20 son relleno bajo el fondo.

@@ -8,7 +8,7 @@ texto (`ar_iaadehn_coacmlv_0258_3_d_1_text.pdf`, 66 páginas, 6.424.684 bytes, s
 
 Es un informe de la estación de comunicaciones de Río Grande (RAGRA) al jefe del Servicio de Comunicaciones Navales,
 que detalla cuándo se recibieron y retransmitieron los primeros mensajes sobre el hundimiento. La página 23 del PDF
-(folio 10) se leyó en imagen; la 21 sólo en OCR. Las horas son las del documento, sin huso declarado. La letra
+(folio 10) se leyó en imagen el 14/12/2026 y la 21, el 22/12/2026. Las horas son las del documento, sin huso declarado. La letra
 inicial del grupo fecha-hora es la precedencia, como en [COOP 37](coop_37_mensajes_2-3_mayo.md). PD = punto,
 CMM = coma, X = separador.
 
@@ -19,9 +19,12 @@ CMM = coma, X = separador.
 |23 (folio 10)|3.1|Z-0-022020|COARENAUSTRAL al aviso Gurruchaga; recibido a las 20:30|"DESTACARSE EN APOYO (BELGRANO) AL GARETE LAT 5518 LONG 6147 SIN COMUNICACIONES"|
 |23 (folio 10)|4.1|Z-0-022130|Piedra Buena a COATLANSUR; recibido a las 22:00|"INVESTIGADO HASTA 5 MILLAS PUNTO DATO SIN NOVEDAD PD ... PD PUNTO DATO RECTIFICADO SATELITE 5524 - 6132 HORA 1650 PD AREA CON CHUBASCOS ALCANCE ESTIMADO RADAR 15 MILLAS PD ME ALEJO HACIA EL NW"|
 
-Lectura: el mensaje británico COR 186 («BELGRANO adrift 55 18S 61 47W», folio 153 del parte del Conqueror) repite la
-posición de este mensaje argentino. El texto lo emite el Piedra Buena con la referencia «BOUCHARD 021635»; no aclara si
-la posición la midió el Bouchard ni cómo se obtuvo. A las 20:20 COARENAUSTRAL todavía la usaba para ordenar el apoyo;
+Lectura: el mensaje británico COR 186 («BELGRANO adrift 55 18S 61 47W», folio 153 del parte del Conqueror) coincide
+al minuto con la posición de este mensaje argentino y casi seguro la repite; el folio no declara el origen y le pone la hora
+030500Z. El mensaje lo emite el Piedra Buena. La referencia inicial es al mensaje del
+Bouchard, que en el formulario de COAC 0209_4_B_13 se lee «BOUCHARD 021630»: informa un torpedo a bordo y, en el único
+resumen conocido, no da posición ([formularios](mensajes_y_diarios_2-3_mayo.md)). Ninguno aclara cómo se obtuvo la
+posición. A las 20:20 COARENAUSTRAL todavía la usaba para ordenar el apoyo;
 la orden al Bahía Paraíso de las 01:41 del día 3 ya usa 5524/6132.
 
 ## COAC 0374_2_C_10: diario de guerra de la Fuerza de Tareas 79, síntesis de posiciones

@@ -52,7 +52,7 @@ def advance(point, course, km):
 
 
 def own_track(minute):
-    """Submarine position by dead reckoning from the 1813Z fix, with the logged courses and speeds."""
+    """Submarine position by dead reckoning from the 1813Z position, with the logged courses and speeds."""
     point, marks = FIX, sorted({m for m, _ in LOG + COURSE if m < minute} | {minute})
     for start, end in zip(marks, marks[1:]):
         knots, course = ([v for m, v in log if m <= start][-1] for log in (LOG, COURSE))
@@ -68,6 +68,12 @@ def target_at_firing(minute):
     for (start, course, knots), end in zip(TARGET, ends):
         point = advance(point, course, knots*max(0, end-max(start, minute))/60*NM)
     return point
+
+
+def implied_target_run(start, end):
+    """Course and knots the target needs between two solutions if the assumed own track were right."""
+    first, last = (advance(own_track(m), SOLUTION[m][0], SOLUTION[m][1]*KYD) for m in (start, end))
+    return float(bearing(first, last)), float(distance(first, last)/NM/(end-start)*60)
 
 
 def later_statements():
@@ -108,6 +114,10 @@ def check():
               *np.round([km, bearing(FIX, P[k]), *[km/NM*60/m for m in (minutes, 34)]], 1))
     target = target_at_firing(20)
     show("ROP text, target at firing by dead reckoning", target)
+    print("ROP target course, knots needed between the 1820Z and 1839Z solutions; logged 274, 10",
+          *np.round(implied_target_run(20, 39), 1))
+    print("ROP typed 2000Z position to that target at firing, kyd; logged range to the datum 26",
+          round(float(distance(LATER, target))/KYD, 1))
     show("ROP text, 2004Z datum 272 deg 26 kyd from typed 2000Z position", advance(LATER, 272, 26*KYD))
     for name, chart in CHARTS.items():
         show(f"ROP {name}, plotted datum", plotted(*chart))
